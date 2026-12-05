@@ -52,6 +52,10 @@
 			history.replaceState(null, '', location.pathname); /* URLを綺麗にする */
 
 			if (URLPARAM['iss']==null || URLPARAM['code']==null) {
+				if (location.protocol == 'file:') {
+					return;
+				}
+
 				let url = new URL('https://discord.com/oauth2/authorize');
 				let params = {
 					response_type: 'code',
