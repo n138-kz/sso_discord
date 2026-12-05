@@ -102,6 +102,17 @@
 						e.value += ' | jq';
 					});
 				});
+			} else {
+				Array.from(document.querySelectorAll('body>div:not([id]):not([class])')).map((e)=>e.remove());
+				const d = [];
+				d.push(document.createElement('div'));{
+					d.push(document.createElement('p'));{
+						d[d.length-1].textContent = `Unsupported oauth code issuer: ${URLPARAM['iss']}`;
+						d[d.length-1].style.color = 'red';
+					}
+					d[d.length-2].appendChild(d[d.length-1]);d.pop();
+				}
+				document.body.prepend(d[d.length-1]);d.pop();
 			}
 		});
 	</script>
