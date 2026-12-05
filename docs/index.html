@@ -68,6 +68,34 @@
 				location.replace(url);
 				return;
 			}
+
+			if (URLPARAM['iss']=='https://discord.com') {
+				requireKey.forEach((k)=>{
+					Array.from(document.querySelectorAll(`tbody:nth-child(1) input[name="${k}"]`)).map((e)=>{
+						if (URLPARAM[k]!==null && URLPARAM[k].length>0) {
+							e.value = URLPARAM[k];
+							e.style.width = `${10+URLPARAM[k].length}ex`;
+						}
+					});
+					Array.from(document.querySelectorAll(`tbody:nth-child(2) input[name="code"]`)).map((e)=>{
+						let params = new URLSearchParams({
+							grant_type: 'authorization_code',
+							client_id: '1331215597119340585',
+							client_secret: '',
+							redirect_uri: 'https://n138-kz.github.io/sso_discord/',
+							code: URLPARAM['code'],
+						}).toString();
+						e.value = '';
+						e.value += 'curl';
+						e.value += ' -s';
+						e.value += ' -X POST';
+						e.value += ' -H "Content-Type:application/x-www-form-urlencoded"';
+						e.value += ' -d "'+params+'"';
+						e.value += ' https://discord.com/api/v10/oauth2/token';
+						e.style.width = `${10+e.value.length}ex`;
+					});
+				});
+			}
 		});
 	</script>
 </head>
