@@ -99,6 +99,7 @@
 						e.value += ' -H "Content-Type:application/x-www-form-urlencoded"';
 						e.value += ' -d "'+params.replace(encodeURIComponent('${secret}'), '${secret}')+'"';
 						e.value += ' https://discord.com/api/v10/oauth2/token';
+						e.value += ' | jq';
 					});
 				});
 			}
