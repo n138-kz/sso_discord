@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<base target="_blank">
+	<meta name="referrer" content="no-referrer">
+	<title>Authn Discord | n138-kz.github.io</title>
+	<link rel="stylesheet" type="text/css" href="https://n138-kz.github.io/lib/master.css?t=0">
+	<script src="https://n138-kz.github.io/lib/master.js"></script>
+	<style>
+	</style>
+	<script>
+		const getQueryParametors = () => {
+			let q=(decodeURI(location.search)+'&').replace(/^\?/,'').split('&');
+			let queries=[];
+			for (let i=0; i<q.length; i++) {
+				if(q[i].length>0){
+					if(q[i].indexOf('=')>0){
+						query=q[i].split('=');
+						queries[query[0]]=query[1];
+					} else {
+						queries[q[i]]=null;
+					}
+				}
+			}
+			return queries;
+		}
+		window.addEventListener('DOMContentLoaded', async ()=>{
+			Array.from(document.querySelectorAll('img.qrcode[src^="https://api.qrserver.com/v1/create-qr-code/"]')).map((img)=>{
+				const BASEURL = location.href.split('?')[0];
+				img.src = `${img.src.split('?')[0]}?data=${BASEURL}`;
+				img.alt = `QR code: ${BASEURL}`;
+				img.title = `QR code: ${BASEURL}`;
+				img.style.width = '128px';
+				img.style.padding = '3px';
+				img.style.backgroundColor = '#FFFFFF';
+			});
+		});
+		window.addEventListener('DOMContentLoaded', async ()=>{
+			init_setFavicon('https://discord.com/', true);
+
+			const URLPARAM = getQueryParametors();
+			['iss','code',].forEach((k)=>{
+				URLPARAM[k] = URLPARAM[k] ? decodeURIComponent(URLPARAM[k]) : '';
+				Array.from(document.querySelectorAll(`input[name="${k}"]`)).map((e)=>{
+					e.value = URLPARAM[k];
+					if (URLPARAM[k]!==null && URLPARAM[k].length>0) {
+						e.style.width = `${10+URLPARAM[k].length}ex`;
+					}
+				});
+			});
+			history.replaceState(null, '', location.pathname); /* URLを綺麗にする */
+		});
+	</script>
+</head>
+<body>
+	<div id="credentials">
+		<table>
+			<tbody>
+				<tr>
+					<th>iss</th>
+					<td><input type="text" readonly value onclick="this.select();" name="iss"></td>
+				</tr>
+				<tr>
+					<th>code</th>
+					<td><input type="text" readonly value onclick="this.select();" name="code"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="info">
+		<p><img src="https://api.qrserver.com/v1/create-qr-code/?data=_" class="qrcode" alt=""></p>
+	</div>
+</body>
+</html>
