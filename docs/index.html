@@ -53,6 +53,7 @@
 
 			if (URLPARAM['iss']==null || URLPARAM['code']==null) {
 				if (location.protocol == 'file:') {
+					location.replace(`${location.href.split('?')[0]}?iss=${encodeURIComponent('https://localhost')}&code=a`);
 					return;
 				}
 
