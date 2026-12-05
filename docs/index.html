@@ -81,11 +81,14 @@
 							e.style.width = `${10+URLPARAM[k].length}ex`;
 						}
 					});
-					Array.from(document.querySelectorAll(`tbody:nth-child(2) input[name="code"]`)).map((e)=>{
+					Array.from(document.querySelectorAll('tbody:nth-child(2)')).map((e)=>{
+						e.style.display = 'table-row-group';
+					});
+					Array.from(document.querySelectorAll('tbody:nth-child(2) textarea[name="code"]')).map((e)=>{
 						let params = new URLSearchParams({
 							grant_type: 'authorization_code',
 							client_id: '1331215597119340585',
-							client_secret: '',
+							client_secret: '${secret}',
 							redirect_uri: 'https://n138-kz.github.io/sso_discord/',
 							code: URLPARAM['code'],
 						}).toString();
@@ -94,9 +97,8 @@
 						e.value += ' -s';
 						e.value += ' -X POST';
 						e.value += ' -H "Content-Type:application/x-www-form-urlencoded"';
-						e.value += ' -d "'+params+'"';
+						e.value += ' -d "'+params.replace(encodeURIComponent('${secret}'), '${secret}')+'"';
 						e.value += ' https://discord.com/api/v10/oauth2/token';
-						e.style.width = `${10+e.value.length}ex`;
 					});
 				});
 			}
@@ -116,10 +118,10 @@
 					<td><input type="text" readonly value onclick="this.select();" name="code"></td>
 				</tr>
 			</tbody>
-			<tbody>
+			<tbody style="display:none;">
 				<tr>
 					<th>code</th>
-					<td><input type="text" readonly value onclick="this.select();" name="code"></td>
+					<td><textarea readonly value onclick="this.select();" name="code"></textarea></td>
 				</tr>
 			</tbody>
 		</table>
