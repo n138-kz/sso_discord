@@ -44,23 +44,13 @@
 		window.addEventListener('DOMContentLoaded', async ()=>{
 			init_setFavicon('https://discord.com/', true);
 
+			const requireKey = ['iss','code',];
 			const URLPARAM = getQueryParametors();
-			['iss','code',].forEach((k)=>{
+			requireKey.forEach((k)=>{
 				URLPARAM[k] = URLPARAM[k] ? decodeURIComponent(URLPARAM[k]) : null;
-				Array.from(document.querySelectorAll(`input[name="${k}"]`)).map((e)=>{
-					if (URLPARAM[k]!==null && URLPARAM[k].length>0) {
-						e.value = URLPARAM[k];
-						e.style.width = `${10+URLPARAM[k].length}ex`;
-					}
-				});
 			});
 			history.replaceState(null, '', location.pathname); /* URLを綺麗にする */
 
-			console.log(
-			URLPARAM,
-			URLPARAM['iss'],
-			URLPARAM['code'],
-			);
 			if (URLPARAM['iss']==null || URLPARAM['code']==null) {
 				let url = new URL('https://discord.com/oauth2/authorize');
 				let params = {
