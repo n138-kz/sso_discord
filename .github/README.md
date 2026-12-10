@@ -78,7 +78,7 @@ $result_decode = json_decode($result, true);
 
 ## Flow
 
-1. [OAuth2](https://discord.com/oauth2/authorize?client_id=1331215597119340585&response_type=code&redirect_uri=https%3A%2F%2Fn138-kz.github.io%2Fsso_discord%2F&scope=identify+email)を突いてもらい、Discord側の認証する
+1. [OAuth2](https://discord.com/oauth2/authorize?client_id=1331215597119340585&response_type=code&redirect_uri=https%3A%2F%2Fn138-kz.github.io%2Fsso_discord%2F&scope=identify+email+guilds+connections)を突いてもらい、Discord側の認証する
 2. `redirect_url`先のページのURLに付いている`code`を送ってもらう
 3. `code`を[Discord](https://discordapp.com/api/oauth2/token)に送り、`access_code`をもらう
 4. `access_code`を使用してユーザの情報を拾う
@@ -99,10 +99,14 @@ client_secret='' # Follow the developer console, into bot info
 redirect_uri='https://n138-kz.github.io/sso_discord/' # Follow the developer console, into bot info
 access_code='' # Generate by discord api server after Click OAuth link then auth
 
-access_token_raw=$(curl -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&grant_type=authorization_code&code=${access_code}&redirect_uri=${redirect_uri}" https://discordapp.com/api/oauth2/token)
+access_token_raw=$(curl -s -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&grant_type=authorization_code&code=${access_code}&redirect_uri=${redirect_uri}" https://discordapp.com/api/oauth2/token)
 echo ${access_token_raw} | jq
 access_token=$(echo ${access_token_raw} | jq -r .access_token)
-curl -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me | jq
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me/guilds | jq
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me/connections | jq
+
+curl -s -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&token_type_hint=access_token&token=${access_token}" https://discord.com/api/v10/oauth2/token/revoke
 ```
 
 #### sample output
