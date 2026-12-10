@@ -103,6 +103,8 @@ access_token_raw=$(curl -s -X POST -H "Content-Type:application/x-www-form-urlen
 echo ${access_token_raw} | jq
 access_token=$(echo ${access_token_raw} | jq -r .access_token)
 curl -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me
+
+curl -H -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&token_type_hint=access_token&token=${access_token}" https://discord.com/api/v10/oauth2/token/revoke
 ```
 
 #### sample output
