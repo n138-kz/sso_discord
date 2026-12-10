@@ -99,7 +99,7 @@ client_secret='' # Follow the developer console, into bot info
 redirect_uri='https://n138-kz.github.io/sso_discord/' # Follow the developer console, into bot info
 access_code='' # Generate by discord api server after Click OAuth link then auth
 
-access_token_raw=$(curl -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&grant_type=authorization_code&code=${access_code}&redirect_uri=${redirect_uri}" https://discordapp.com/api/oauth2/token)
+access_token_raw=$(curl -s -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&grant_type=authorization_code&code=${access_code}&redirect_uri=${redirect_uri}" https://discordapp.com/api/oauth2/token)
 echo ${access_token_raw} | jq
 access_token=$(echo ${access_token_raw} | jq -r .access_token)
 curl -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me
