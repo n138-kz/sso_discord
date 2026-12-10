@@ -102,7 +102,9 @@ access_code='' # Generate by discord api server after Click OAuth link then auth
 access_token_raw=$(curl -s -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&grant_type=authorization_code&code=${access_code}&redirect_uri=${redirect_uri}" https://discordapp.com/api/oauth2/token)
 echo ${access_token_raw} | jq
 access_token=$(echo ${access_token_raw} | jq -r .access_token)
-curl -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me | jq
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me/guilds | jq
+curl -s -H "Authorization: Bearer ${access_token}" https://discordapp.com/api/users/@me/connections | jq
 
 curl -H -X POST -H "Content-Type:application/x-www-form-urlencoded" -d "client_id=${client_id}&client_secret=${client_secret}&token_type_hint=access_token&token=${access_token}" https://discord.com/api/v10/oauth2/token/revoke
 ```
